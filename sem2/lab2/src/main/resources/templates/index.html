@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><title>Список задач</title></head>
+<body><main>
+<h1>Список задач</h1>
+<form action="/search"><label>Поиск <input name="query" th:value="${query}"></label><button>Найти</button></form>
+<form method="post" th:action="@{/addTask}">
+  <label>Название <input required maxlength="200" name="title"></label>
+  <label>Описание <input name="description" maxlength="2000"></label><button>Добавить</button>
+</form>
+<ul><li th:each="task : ${tasks}">
+  <strong th:text="${task.title}"></strong> <span th:text="${task.description}"></span>
+  <span th:text="${task.completed ? 'Выполнена' : 'В работе'}"></span>
+  <form method="post" th:action="@{/updateTask/{id}(id=${task.id})}">
+    <input type="hidden" name="completed" th:value="${!task.completed}"><button>Изменить статус</button>
+  </form>
+  <span th:if="${task.dueDate != null}" th:text="|Срок: ${task.dueDate}|"></span>
+   <form method="post" th:action="@{/deadline/{id}(id=${task.id})}">
+     <label>Срок <input type="date" name="dueDate" required th:value="${task.dueDate}"></label><button>Сохранить срок</button>
+   </form>
+   <form method="post" th:action="@{/deleteTask/{id}(id=${task.id})}"><button>Удалить</button></form>
+</li></ul></main></body></html>
